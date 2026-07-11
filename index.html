@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MaintainIQ - Asset Maintenance Management System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Loading Screen -->
+<div id="loadingScreen" class="loading-screen">
+  <div class="loader-brand">
+    <div class="loader-ring"></div>
+    <span class="loader-logo"><i class="fa-solid fa-gauge-high"></i> MaintainIQ</span>
+  </div>
+</div>
+
+<!-- Toast Container -->
+<div id="toastContainer" class="toast-container"></div>
+
+<!-- Confirm Dialog -->
+<div id="confirmOverlay" class="modal-overlay">
+  <div class="modal confirm-modal">
+    <div class="confirm-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+    <h3 id="confirmTitle">Are you sure?</h3>
+    <p id="confirmMessage">This action cannot be undone.</p>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="confirmCancelBtn">Cancel</button>
+      <button class="btn btn-danger" id="confirmOkBtn">Delete</button>
+    </div>
+  </div>
+</div>
+
+<!-- Generic Form Modal -->
+<div id="formOverlay" class="modal-overlay">
+  <div class="modal form-modal">
+    <div class="modal-header">
+      <h3 id="formModalTitle">Add Item</h3>
+      <button class="icon-btn" id="formCloseBtn"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <form id="genericForm" class="modal-body"></form>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" type="button" id="formCancelBtn">Cancel</button>
+      <button class="btn btn-primary" type="submit" form="genericForm" id="formSaveBtn"><i class="fa-solid fa-check"></i> Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- App Shell -->
+<div class="app" id="app">
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <span class="brand-icon"><i class="fa-solid fa-gauge-high"></i></span>
+      <span class="brand-text">MaintainIQ</span>
+    </div>
+    <nav class="sidebar-nav" id="sidebarNav"></nav>
+    <div class="sidebar-footer">
+      <div class="storage-meter">
+        <div class="storage-meter-label"><span>Local storage</span><span id="storagePct">0%</span></div>
+        <div class="storage-meter-track"><div class="storage-meter-fill" id="storageFill"></div></div>
+      </div>
+    </div>
+  </aside>
+  <div class="sidebar-scrim" id="sidebarScrim"></div>
+
+  <!-- Main -->
+  <div class="main">
+    <!-- Header -->
+    <header class="topbar">
+      <button class="icon-btn hide-desktop" id="menuToggle"><i class="fa-solid fa-bars"></i></button>
+      <div class="topbar-title">
+        <h1 id="pageTitle">Dashboard</h1>
+        <span id="pageSubtitle" class="page-subtitle">Welcome back, here's what's happening today.</span>
+      </div>
+      <div class="topbar-search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="globalSearch" placeholder="Search assets, issues, technicians...">
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-btn" id="darkToggle" title="Toggle dark mode"><i class="fa-solid fa-moon"></i></button>
+        <button class="icon-btn has-dot" id="msgBtn" title="Messages"><i class="fa-regular fa-comment-dots"></i></button>
+        <button class="icon-btn has-dot" id="bellBtn" title="Notifications"><i class="fa-regular fa-bell"></i></button>
+        <div class="profile-menu">
+          <button class="profile-btn" id="profileBtn">
+            <span class="avatar">AD</span>
+            <span class="profile-name hide-mobile">Admin User</span>
+            <i class="fa-solid fa-chevron-down hide-mobile"></i>
+          </button>
+          <div class="dropdown" id="profileDropdown">
+            <a href="#" data-nav="settings"><i class="fa-solid fa-user"></i> My Profile</a>
+            <a href="#" data-nav="settings"><i class="fa-solid fa-gear"></i> Settings</a>
+            <hr>
+            <a href="#" id="logoutLink"><i class="fa-solid fa-right-from-bracket"></i> Sign out</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Content -->
+    <main class="content" id="content">
+
+      <!-- DASHBOARD -->
+      <section class="page active" id="page-dashboard">
+        <div class="stat-grid" id="statGrid"></div>
+        <div class="dash-grid">
+          <div class="card chart-card">
+            <div class="card-head"><h3>Asset Status Overview</h3></div>
+            <div class="card-body" id="assetStatusChart"></div>
+          </div>
+          <div class="card chart-card">
+            <div class="card-head"><h3>Issue Status Overview</h3></div>
+            <div class="card-body" id="issueStatusChart"></div>
+          </div>
+          <div class="card chart-card wide">
+            <div class="card-head"><h3>Monthly Maintenance Cost</h3></div>
+            <div class="card-body" id="monthlyChart"></div>
+          </div>
+        </div>
+        <div class="dash-grid three">
+          <div class="card">
+            <div class="card-head"><h3>Recent Assets</h3><a href="#" data-nav="assets">View all</a></div>
+            <div class="card-body table-wrap" id="recentAssetsTable"></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>Recent Issues</h3><a href="#" data-nav="issues">View all</a></div>
+            <div class="card-body table-wrap" id="recentIssuesTable"></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>Upcoming Maintenance</h3><a href="#" data-nav="schedule">View all</a></div>
+            <div class="card-body table-wrap" id="upcomingMaintTable"></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>Recent Activity</h3><a href="#" data-nav="activitylog">View all</a></div>
+          <div class="card-body">
+            <div class="timeline" id="dashActivityTimeline"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ASSET DETAILS (special) -->
+      <section class="page" id="page-assetdetails">
+        <div id="assetDetailsBody"></div>
+      </section>
+
+      <!-- WARRANTY (special, derived from assets) -->
+      <section class="page" id="page-warranty"></section>
+
+      <!-- REPORTS (special) -->
+      <section class="page" id="page-reports">
+        <div class="dash-grid" id="reportsGrid"></div>
+      </section>
+
+      <!-- SETTINGS (special) -->
+      <section class="page" id="page-settings">
+        <div class="settings-grid" id="settingsGrid"></div>
+      </section>
+
+      <!-- GENERIC CRUD MODULE PAGES (populated by JS templating) -->
+      <!-- Each generic module gets a page-<key> section injected at runtime -->
+
+    </main>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
